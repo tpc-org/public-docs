@@ -88,6 +88,11 @@ per-placement config ID you use as `NATIVE_CONFIG_ID`/`imp[].ext.prebid.storedre
 in the [Server-side Guide](server-side-integration.md) and the
 publisher integration snippet.
 
+A placement is listed when it had ad requests or revenue in the range. A
+placement with requests and no revenue comes back with `impressions`,
+`clicks` and `net_revenue` at 0, so an empty `by_placement` means none of
+your placements had requests or revenue in that range.
+
 Revenue figures are always **net** (after take rate) — the same numbers
 you see in the dashboard UI.
 
