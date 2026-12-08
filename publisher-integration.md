@@ -33,9 +33,11 @@ specific bundle URL and placement IDs.
 
 ## Ad formats
 
-Hola AI Ads runs display (banner), native, and outstream video formats from a single
-placement. The highest-value format wins each auction and is rendered automatically.
-No per-format configuration is needed on the publisher side.
+Every placement serves native ads by default. Where display is enabled for
+a placement, the same slot also accepts display (banner) ads in the same auction:
+the highest bid wins, whatever its format, and it is rendered automatically.
+No per-format configuration is needed on the publisher side. Ask your Hola AI
+account manager whether display is available for your placements.
 
 ### Native
 
@@ -52,13 +54,14 @@ Renders inline without an iframe.
 └──────────────────────────────────┘
 ```
 
-### Display (banner)
+### Display (banner, where enabled)
 
-Standard 300×250 banner rendered in an iframe.
-
-### Video (outstream)
-
-640×480 outstream video player. Plays inline; no pre-roll or page video required.
+Display runs only on placements where it has been enabled. The banner renders
+in an iframe inside the same slot as the native card. Sizes are chosen per slot,
+for each auction, from the slot's measured width: only sizes that fit the slot
+at 75% of their real size or more are requested (for a typical chat slot,
+320×100, 300×100, 320×50 or 300×50; a full-width row can also take 468×60 or
+728×90). By default the slot keeps its height, so the page does not move when a banner wins.
 
 ### Format examples
 
@@ -86,30 +89,14 @@ Standard 300×250 banner rendered in an iframe.
 
 </td><td valign="top" width="340">
 
-**Display (banner) — 300×250**
+**Display (banner, where enabled) — sized to the slot, e.g. 300×100**
 
 <div style="font-family:-apple-system,sans-serif;max-width:300px;border:1px solid #e8e8e8;border-radius:8px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.07)">
   <div style="height:3px;background:#0070c0;width:70%"></div>
-  <div style="width:300px;height:250px;background:linear-gradient(135deg,#e8eef5,#d0dce8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative">
+  <div style="width:300px;height:100px;background:linear-gradient(135deg,#e8eef5,#d0dce8);display:flex;align-items:center;justify-content:center;gap:12px;position:relative">
     <span style="position:absolute;top:6px;right:8px;font-size:10px;color:#aaa">Sponsored</span>
-    <div style="font-size:16px;font-weight:700;color:#222;text-align:center;padding:0 20px">Banner creative</div>
-    <div style="font-size:12px;color:#555;text-align:center;padding:0 20px">300×250 display ad</div>
-    <span style="font-size:12px;color:#fff;background:#0070c0;padding:7px 18px;border-radius:20px">Shop Now</span>
-  </div>
-</div>
-
-</td></tr><tr><td valign="top" colspan="2">
-
-**Video (outstream) — 640×480, scales to container width**
-
-<div style="font-family:-apple-system,sans-serif;max-width:300px;border:1px solid #e8e8e8;border-radius:8px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.07)">
-  <div style="height:3px;background:#0070c0;width:70%"></div>
-  <div style="width:300px;height:200px;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative">
-    <span style="position:absolute;top:6px;right:8px;font-size:10px;color:rgba(255,255,255,.5)">Sponsored</span>
-    <div style="width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center">
-      <div style="border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent rgba(255,255,255,.9);margin-left:3px"></div>
-    </div>
-    <span style="font-size:12px;color:rgba(255,255,255,.5)">Outstream video ad</span>
+    <div style="font-size:14px;font-weight:700;color:#222">Banner creative</div>
+    <span style="font-size:12px;color:#fff;background:#0070c0;padding:6px 14px;border-radius:20px">Shop Now</span>
   </div>
 </div>
 
@@ -384,9 +371,11 @@ to customise the native template (fonts, colours, layout).
 
 ### Banner ad wrong size
 
-The ad renders at the size configured for your placement. Ensure your container is at
-least as wide as the configured banner size. Contact your account manager if you need
-different dimensions.
+Banner sizes are chosen per slot from its measured width each time an auction runs,
+and by default the slot height is fixed, so a banner does not resize your layout. If a
+banner looks too small or no banner shows, check that the container has its final
+width when the ad loads (not hidden or `width: 0`). Contact your account manager if your slot
+needs a different height or a full-width row.
 
 ## Contact
 
